@@ -3,568 +3,611 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلاب لغة عربية الفرقة الثانيه ٢٠٢٦</title>
-    <!-- استدعاء الأيقونات -->
+    <title>موقع طلاب اللغة العربية</title>
+    <!-- استدعاء خط Cairo العصري من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة FontAwesome للأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- استدعاء خط كايرو العريض والواضح جداً -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        /* الألوان المتغيرة */
         :root {
-            --bg-color: #030712; 
-            --header-bg: rgba(0, 0, 0, 0.8);
-            --text-color: #FFFFFF;
-            --btn-color: #4FACFE; 
-            --btn-text: #000000;
-            --footer-bg: #0b1120;
-            --card-bg: #0f172a;
-            --glow-color: rgba(255, 215, 0, 0.8);
-            --glow-color-hover: rgba(255, 235, 59, 1);
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --primary-color: #3498db;
+            --primary-hover: #2980b9;
+            --accent-color: #e74c3c;
+            --border-color: #e2e8f0;
+            --shadow: 0 8px 20px rgba(0,0,0,0.06);
+            --radius: 18px;
         }
 
-        .light-mode {
-            --bg-color: #e2e8f0; 
-            --header-bg: rgba(255, 255, 255, 0.95);
-            --text-color: #0f172a; 
-            --btn-color: #0f172a;
-            --btn-text: #FFFFFF;
-            --footer-bg: #cbd5e1;
-            --card-bg: #ffffff;
-            --glow-color: rgba(255, 193, 7, 0.6);
-            --glow-color-hover: rgba(255, 152, 0, 1);
+        [data-theme="dark"] {
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --text-color: #edf2f7;
+            --text-secondary: #a0aec0;
+            --primary-color: #3182ce;
+            --primary-hover: #2b6cb0;
+            --border-color: #4a5568;
+            --shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            margin: 0;
-            padding: 0;
-            padding-bottom: 100px; /* مساحة أكبر للفوتر */
-            transition: background-color 0.3s, color 0.3s;
+            min-height: 100vh;
         }
 
-        /* ---------------- الواجهة العلوية ---------------- */
-        header {
+        /* --- بوابة الدخول --- */
+        #login-page {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            background: var(--header-bg);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
-            flex-wrap: wrap; /* للسماح بالعناصر بالنزول في سطر جديد في الهواتف */
-            gap: 15px;
-        }
-
-        .header-right, .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo {
-            width: 70px; /* تكبير الشعارات */
-            height: 70px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--glow-color);
-            background: #fff;
-        }
-
-        h1 {
-            font-family: 'Cairo', sans-serif;
-            font-weight: 900; /* أثقل وزن للخط */
-            font-size: 1.8rem; /* تكبير الخط */
-            margin: 0;
-            text-align: center;
-            flex-grow: 1;
-            cursor: pointer;
-            text-shadow: 0 0 8px var(--glow-color);
-            line-height: 1.4;
-        }
-
-        .glow-btn {
-            background-color: var(--btn-color);
-            color: var(--btn-text);
-            border: none;
-            padding: 12px 20px; /* تكبير الأزرار */
-            border-radius: 25px;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 800;
-            font-size: 1.1rem; /* تكبير خط الأزرار */
-            cursor: pointer;
-            box-shadow: 0 0 10px 2px var(--glow-color);
-            transition: 0.3s;
-        }
-
-        .glow-btn:hover {
-            box-shadow: 0 0 20px 5px var(--glow-color-hover);
-            transform: scale(1.05);
-        }
-
-        /* ---------------- الخانات السفلية (الفوتر) ---------------- */
-        footer {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background-color: var(--footer-bg);
-            border-top: 8px solid var(--btn-color);
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            z-index: 1000;
-        }
-
-        .footer-tab {
-            text-align: center;
-            cursor: pointer;
-            color: var(--text-color);
-            flex: 1;
-            transition: 0.2s;
-        }
-
-        .footer-tab:hover {
-            color: var(--btn-color);
-            text-shadow: 0 0 5px var(--glow-color);
-        }
-
-        .footer-tab i {
-            display: block;
-            font-size: 1.8rem; /* تكبير أيقونات الفوتر */
-            margin-bottom: 8px;
-        }
-
-        .footer-tab span {
-            font-size: 1.1rem; /* تكبير خط الفوتر */
-            font-weight: 800;
-        }
-
-        /* ---------------- محتوى الصفحات ---------------- */
-        .section {
-            display: none;
-            padding: 30px 20px;
-            animation: fadeIn 0.5s;
-        }
-
-        .active-section {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .section-title {
-            font-family: 'Cairo', sans-serif;
-            font-weight: 900;
-            font-size: 2rem; /* تكبير العناوين */
-            color: #ffffff;
-            text-shadow: 1px 1px 2px #000;
-            background: var(--btn-color);
-            display: inline-block;
-            padding: 10px 30px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            color: var(--bg-color);
-        }
-
-        /* الصفحة الرئيسية */
-        .schedule-container {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .schedule-img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 15px;
-            border: 3px solid var(--glow-color);
-            display: none;
-        }
-
-        .news-box {
-            background: var(--card-bg);
-            padding: 25px; /* تكبير الصندوق */
-            border-radius: 15px;
-            border: 2px solid var(--btn-color);
-        }
-
-        .news-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-            font-size: 1.5rem; /* تكبير الخط */
-            font-weight: 900;
-        }
-
-        .news-box p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-
-        .alert-dot {
-            width: 20px;
-            height: 20px;
-            background-color: red;
-            border-radius: 50%;
-            animation: pulse 1s infinite alternate;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 8px red; }
-            100% { transform: scale(1.3); box-shadow: 0 0 20px red; }
-        }
-
-        /* شبكة الكروت (تكبير الكروت) */
-        .grid-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
         }
 
-        .card {
+        .login-card {
             background: var(--card-bg);
-            border: 3px dashed var(--glow-color);
-            border-radius: 15px;
-            width: 300px; /* كروت أعرض */
-            padding: 25px;
-            text-align: center;
-            position: relative;
-        }
-
-        .card input[type="file"], .card input[type="text"] {
-            margin-top: 15px;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             width: 100%;
-            padding: 12px; /* خانات أكبر */
-            font-family: 'Cairo', sans-serif;
-            font-weight: 800;
-            font-size: 1.1rem;
-            box-sizing: border-box;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid var(--border-color);
         }
 
-        /* الاستفسارات (خانات أكبر) */
+        .login-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
         .form-group {
             margin-bottom: 20px;
+            text-align: right;
         }
 
-        .form-group input, .form-group textarea {
+        [dir="ltr"] .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group input, .form-group select {
             width: 100%;
-            padding: 15px; /* مسافة داخلية أكبر */
-            border-radius: 10px;
-            border: 2px solid var(--btn-color);
-            background: var(--card-bg);
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
             color: var(--text-color);
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 800;
-            font-size: 1.2rem; /* خط أكبر للطباعة */
+            font-size: 1rem;
+            outline: none;
         }
 
-        /* أزرار التواصل (واتساب وهاتف) */
-        .contact-buttons-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-            margin-top: 30px;
-        }
-
-        .contact-btn {
+        .login-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            width: 80%;
-            max-width: 400px;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 900;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* --- الصفحة الرئيسية --- */
+        #main-page {
+            display: none;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-title {
             font-size: 1.3rem;
-            transition: 0.3s;
-        }
-
-        .whatsapp-btn {
-            background-color: #25D366;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
-        }
-
-        .phone-btn {
-            background-color: #007BFF; /* أزرق */
-            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-        }
-
-        /* إخفاء عناصر التحكم عن المستخدمين العاديين */
-        .admin-only {
-            display: none; 
-        }
-
-        .empty-msg {
-            color: #aaa;
-            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            animation: pulse-glow 2.5s infinite ease-in-out;
             text-align: center;
-            width: 100%;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.85; }
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        [data-theme="dark"] .icon-btn {
+            background: #4a5568;
+            color: #edf2f7;
+        }
+
+        .admin-secret-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px dashed var(--border-color);
+            user-select: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- الجدول الدراسي --- */
+        .schedule-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .schedule-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
             font-weight: 800;
         }
 
-        /* لوحة التحكم المخفية */
-        #admin-panel {
-            background: #1e1e1e;
-            color: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            margin: 20px 0;
-            display: none;
-            border: 3px solid var(--glow-color);
-            box-shadow: 0 0 25px var(--glow-color);
-        }
-        
-        #admin-panel h2 {
-            color: var(--glow-color);
-            font-size: 1.8rem;
+        .schedule-img-container {
+            max-width: 350px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
         }
 
-        /* ----- تعديلات خاصة بالهواتف المحمولة ----- */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column; /* جعل العناصر فوق بعضها */
-                text-align: center;
-            }
-            .header-right, .header-left {
-                justify-content: center;
-                width: 100%;
-            }
-            h1 {
-                font-size: 1.5rem; /* تصغير العنوان قليلاً في الهاتف لمنع التكسر */
-                width: 100%;
-            }
-            .card {
-                width: 100%; /* الكروت تأخذ عرض الشاشة بالكامل */
-            }
-            .footer-tab span {
-                font-size: 0.9rem; /* تصغير نص الفوتر ليناسب الشاشة */
-            }
-            .footer-tab i {
-                font-size: 1.4rem;
-            }
-            .section-title {
-                font-size: 1.5rem;
-            }
-            .contact-btn {
-                width: 100%;
-            }
+        .schedule-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+        }
+
+        .img-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- الخانات الأربعة الأساسية --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .main-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .main-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            margin-bottom: 10px;
+        }
+
+        .item-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .item-list a:hover {
+            background: var(--border-color);
+        }
+
+        /* مجموعات الواتساب */
+        .whatsapp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .whatsapp-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-color);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        /* --- صفحة الأدمن / لوحة التحكم --- */
+        #admin-page {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .admin-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th, table td {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        [dir="ltr"] table th, [dir="ltr"] table td {
+            text-align: left;
+        }
+
+        .close-admin-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Modal عرض الصورة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
 
-    <!-- الواجهة العلوية -->
-    <header>
-        <div class="header-right">
-            <!-- شعار الجامعة -->
-            <img src="https://via.placeholder.com/150?text=جامعة" alt="شعار الجامعة" class="logo" id="uni-logo">
+    <!-- 1. بوابة الدخول -->
+    <div id="login-page">
+        <div class="login-card">
+            <h2 id="welcome-msg">مرحبا، طلاب اللغة العربية</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label id="label-fullname">اسم الطالب ثلاثي</label>
+                    <input type="text" id="student-name" required placeholder="أدخل اسمك الثلاثي">
+                </div>
+                <div class="form-group">
+                    <label id="label-grade">الفرقة</label>
+                    <select id="student-grade" required>
+                        <option value="فرقة ثانية">فرقة ثانية</option>
+                        <option value="فرقة ثالثة">فرقة ثالثة</option>
+                        <option value="فرقة رابعه">فرقة رابعه</option>
+                        <option value="دراسات عليا">دراسات عليا</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-btn">
+                    <span id="btn-enter">دخول الصفحة الرئيسية</span>
+                    <i class="fa-solid fa-arrow-left" id="arrow-icon"></i>
+                </button>
+            </form>
         </div>
-
-        <!-- اسم الموقع (اضغط عليه 3 مرات لتفعيل وضع الإدارة) -->
-        <h1 id="site-title" data-en="Arabic Students 2nd Year 2026" onclick="handleTitleClick()" title="اضغط 3 مرات للإدارة">طلاب لغة عربية الفرقة الثانيه ٢٠٢٦</h1>
-
-        <div class="header-left">
-            <!-- شعار الكلية -->
-            <img src="https://via.placeholder.com/150?text=كلية" alt="شعار الكلية" class="logo" id="fac-logo">
-            <button class="glow-btn" onclick="toggleTheme()" id="theme-btn">الوضع الفاتح</button>
-            <button class="glow-btn" onclick="toggleLang()" id="lang-btn">English</button>
-        </div>
-    </header>
-
-    <!-- لوحة التحكم الإدارية -->
-    <div id="admin-panel" class="section">
-        <h2>🛠️ لوحة التحكم الإدارية (خاصة بك)</h2>
-        
-        <div class="form-group">
-            <label>تغيير شعار الجامعة (يمين):</label>
-            <input type="file" accept="image/*" onchange="updateLogo(event, 'uni-logo')">
-        </div>
-        <div class="form-group">
-            <label>تغيير شعار الكلية (يسار):</label>
-            <input type="file" accept="image/*" onchange="updateLogo(event, 'fac-logo')">
-        </div>
-        <div class="form-group">
-            <label>تعديل اسم الموقع:</label>
-            <input type="text" id="edit-title" onkeyup="updateTitle(this.value)" placeholder="اكتب الاسم الجديد هنا...">
-        </div>
-        <div class="form-group">
-            <label>رفع صورة الجدول الدراسي:</label>
-            <input type="file" id="schedule-upload" accept="image/*" onchange="uploadSchedule(event)">
-        </div>
-        <div class="form-group">
-            <label>تحديث أهم أخبار الجامعة:</label>
-            <textarea id="edit-news" rows="4" onkeyup="updateNews(this.value)" placeholder="اكتب الأخبار هنا..."></textarea>
-        </div>
-        
-        <h3>رسائل الطلاب (الاستفسارات):</h3>
-        <div id="admin-messages" style="background:#fff; padding:15px; border-radius:10px; height:200px; overflow-y:auto; color: #000; font-size:1.1rem;">
-            لا توجد رسائل بعد.
-        </div>
-        <button class="glow-btn" onclick="closeAdmin()" style="margin-top:20px; background: red; color:white; box-shadow: 0 0 15px red; width: 100%;">إغلاق لوحة التحكم</button>
     </div>
 
-    <!-- 1. الصفحة الرئيسية -->
-    <div id="home" class="section active-section">
-        <div class="schedule-container">
-            <div class="section-title" data-en="Study Schedule">الجدول الدراسي</div><br>
-            <img id="schedule-display" class="schedule-img" src="" alt="صورة الجدول الدراسي">
-            <p id="no-schedule-msg" class="empty-msg">لم يتم رفع الجدول الدراسي بعد.</p>
-        </div>
-
-        <div class="news-box">
-            <div class="news-header">
-                <div class="alert-dot"></div>
-                <span data-en="Important University News">اهم اخبار الجامعه</span>
+    <!-- 2. الصفحة الرئيسية -->
+    <div id="main-page">
+        <header>
+            <div class="header-controls">
+                <button class="icon-btn" id="lang-btn" title="تغيير اللغة"><i class="fa-solid fa-language"></i></button>
+                <button class="icon-btn" id="theme-btn" title="تغيير النمط"><i class="fa-solid fa-lightbulb"></i></button>
             </div>
-            <p id="news-display">مرحباً بكم في الموقع الرسمي لطلاب الفرقة الثانية.</p>
-        </div>
-    </div>
-
-    <!-- 2. الكتب -->
-    <div id="books" class="section">
-        <div class="section-title" data-en="Study Books">الكتب الدراسية</div>
-        <div class="grid-container" id="books-grid">
-            <p class="empty-msg" id="books-empty">لا توجد كتب مرفوعة حالياً.</p>
             
-            <div class="card admin-only">
-                <p style="color:var(--glow-color); margin:0; font-size: 1.2rem;">(إضافة كتاب جديد)</p>
-                <input type="text" placeholder="اكتب اسم الكتاب هنا..." data-en="Book Name...">
-                <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx">
-                <button class="glow-btn" style="margin-top:15px; width:100%;">حفظ وإضافة</button>
+            <div class="header-title" id="site-title">موقع طلاب الفرقة الثانية جامعة العاصمة</div>
+
+            <div class="header-controls">
+                <button class="icon-btn admin-secret-btn" id="admin-secret-trigger" title="Admin">
+                    <i class="fa-solid fa-user-secret"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- قسم الجدول الدراسي -->
+            <div class="schedule-section">
+                <h3 id="schedule-title">الجدول الدراسي</h3>
+                <div class="schedule-img-container">
+                    <img id="schedule-img-display" src="https://via.placeholder.com/400x250?text=%d8%a7%d9%84%d8%ac%d8%af%d9%88%d9%84+%d8%a7%d9%84%d8%af%d8%b1%d8%a7%d8%b3%d9%8a" alt="الجدول الدراسي" class="schedule-img" onclick="openImageModal()">
+                </div>
+                <div class="img-actions">
+                    <button class="action-btn" onclick="openImageModal()"><i class="fa-solid fa-expand"></i> <span id="btn-view">عرض</span></button>
+                    <a id="schedule-download-link" href="https://via.placeholder.com/400x250?text=%d8%a7%d9%84%d8%ac%d8%af%d9%88%d9%84+%d8%a7%d9%84%d8%af%d8%b1%d8%a7%d8%b3%d9%8a" download="schedule.png" class="action-btn"><i class="fa-solid fa-download"></i> <span id="btn-download">تحميل</span></a>
+                </div>
+            </div>
+
+            <!-- الخانات الأربعة -->
+            <div class="grid-container">
+                <!-- الخانة الأولى: الكتب الدراسية -->
+                <div class="main-box">
+                    <h4 id="box1-title">الكتب الدراسية</h4>
+                    <ul class="item-list" id="books-list">
+                        <!-- تضاف عناصر الكتب هنا -->
+                    </ul>
+                </div>
+
+                <!-- الخانة الثانية: ملخصات الطلاب -->
+                <div class="main-box">
+                    <h4 id="box2-title">ملخصات الطلاب</h4>
+                    <ul class="item-list" id="summaries-list">
+                        <!-- تضاف عناصر الملخصات هنا -->
+                    </ul>
+                </div>
+
+                <!-- الخانة الثالثة: امتحانات للتدريب -->
+                <div class="main-box">
+                    <h4 id="box3-title">امتحانات للتدريب</h4>
+                    <ul class="item-list" id="exams-list">
+                        <!-- تضاف عناصر الامتحانات هنا -->
+                    </ul>
+                </div>
+
+                <!-- الخانة الرابعة: مجموعات الدراسة -->
+                <div class="main-box">
+                    <h4 id="box4-title">مجموعات الدراسة</h4>
+                    <div class="whatsapp-list" id="whatsapp-container">
+                        <!-- تضاف 8 أيقونات واتساب هنا -->
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- 3. الملخصات -->
-    <div id="summaries" class="section">
-        <div class="section-title" data-en="Student Summaries">ملخصات الطلاب</div>
-        <div class="grid-container" id="summaries-grid">
-            <p class="empty-msg" id="summaries-empty">لا توجد ملخصات مرفوعة حالياً.</p>
-            
-            <div class="card admin-only">
-                <p style="color:var(--glow-color); margin:0; font-size: 1.2rem;">(إضافة ملخص جديد)</p>
-                <input type="text" placeholder="اكتب اسم الملخص هنا..." data-en="Summary Name...">
-                <input type="file">
-                <button class="glow-btn" style="margin-top:15px; width:100%;">حفظ وإضافة</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. التدريبات والامتحانات -->
-    <div id="exams" class="section">
-        <div class="section-title" data-en="GEMINI Exams">امتحانات GEMINI</div>
-        <div class="grid-container" id="exams-grid">
-            <p class="empty-msg" id="exams-empty">لا توجد امتحانات حالياً.</p>
-            
-            <div class="card admin-only">
-                <p style="color:var(--glow-color); margin:0; font-size: 1.2rem;">(إضافة امتحان جديد)</p>
-                <input type="text" placeholder="اسم الامتحان..." data-en="Exam Name...">
-                <input type="text" placeholder="ضع رابط الامتحان هنا (مثال: Google Forms)">
-                <button class="glow-btn" style="margin-top:15px; width:100%;">حفظ الرابط</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. الاقتراحات والاستفسارات -->
-    <div id="contact" class="section">
-        <div class="section-title" data-en="Suggestions & Inquiries">الاقتراحات والاستفسارات</div>
+    <!-- 3. صفحة الأدمن المخفية -->
+    <div id="admin-page">
+        <button class="close-admin-btn" onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i> العودة للموقع</button>
         
-        <div class="form-group">
-            <input type="text" id="student-name" placeholder="الاسم (اختياري)" data-en="Name (Optional)">
-        </div>
-        <div class="form-group">
-            <textarea id="student-msg" rows="5" placeholder="اكتب اقتراحك، استفسارك، أو شكواك هنا..." data-en="Write your suggestion or inquiry here..."></textarea>
-        </div>
-        <button class="glow-btn" style="width: 100%; padding: 15px; font-size: 1.4rem;" onclick="sendToAdmin()">إرسال إلى الإدارة</button>
-        
-        <!-- قسم التواصل مع الإدارة -->
-        <div style="text-align: center; margin-top: 50px;">
-            <h2 data-en="To contact page administration:">للتواصل مع ادارة الصفحة</h2>
-            
-            <div class="contact-buttons-container">
-                <!-- زر الاتصال الهاتفي (أزرق) -->
-                <a href="tel:01152206083" class="contact-btn phone-btn">
-                    <i class="fas fa-phone"></i> اتصال هاتفياً
-                </a>
-                
-                <!-- زر الواتساب (أخضر) -->
-                <a href="https://wa.me/201152206083" target="_blank" class="contact-btn whatsapp-btn">
-                    <i class="fab fa-whatsapp"></i> واتساب
-                </a>
+        <!-- سجل دخول الطلاب -->
+        <div class="admin-card">
+            <h3>سجل دخول الطلاب</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>الفرقة</th>
+                            <th>تاريخ ووقت التسجيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-log-table">
+                        <!-- بيانات تسجيل الدخول -->
+                    </tbody>
+                </table>
             </div>
+        </div>
+
+        <!-- إعدادات تعديل المحتوى -->
+        <div class="admin-card">
+            <h3>تعديل نصوص الموقع والجدول الدراسي</h3>
+            <div class="form-group">
+                <label>اسم الموقع (الشعار):</label>
+                <input type="text" id="admin-site-title-input">
+            </div>
+            <div class="form-group">
+                <label>رابط/صورة الجدول الدراسي:</label>
+                <input type="file" id="admin-schedule-file" accept="image/*" onchange="uploadScheduleImage(event)">
+            </div>
+            <button class="action-btn" onclick="saveSiteSettings()">حفظ التعديلات</button>
+        </div>
+
+        <!-- إضافة ملفات للكتب/الملخصات/الامتحانات -->
+        <div class="admin-card">
+            <h3>إضافة عنصر جديد (كتب / ملخصات / امتحانات)</h3>
+            <div class="form-group">
+                <label>القسم:</label>
+                <select id="admin-target-section">
+                    <option value="books">الكتب الدراسية</option>
+                    <option value="summaries">ملخصات الطلاب</option>
+                    <option value="exams">امتحانات للتدريب</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>العنوان:</label>
+                <input type="text" id="admin-item-title" placeholder="اسم الكتاب/الملخص/الامتحان">
+            </div>
+            <div class="form-group">
+                <label>الملف أو الرابط الخارجي:</label>
+                <input type="file" id="admin-item-file">
+                <input type="url" id="admin-item-url" placeholder="أو ضع رابط خارجي هنا" style="margin-top:8px;">
+            </div>
+            <button class="action-btn" onclick="addNewItem()">إضافة إلى الموقع</button>
+        </div>
+
+        <!-- تعديل مجموعات الواتساب -->
+        <div class="admin-card">
+            <h3>تعديل مجموعات الواتساب (8 مجموعات)</h3>
+            <div id="admin-whatsapp-inputs">
+                <!-- مولد عبر الجافاسكريبت -->
+            </div>
+            <button class="action-btn" onclick="saveWhatsappGroups()" style="margin-top:15px;">حفظ المجموعات</button>
         </div>
     </div>
 
-    <!-- الفوتر (الخانات السفلية) -->
-    <footer>
-        <div class="footer-tab" onclick="showSection('home')">
-            <i class="fas fa-home"></i>
-            <span data-en="Home">الرئيسية</span>
-        </div>
-        <div class="footer-tab" onclick="showSection('books')">
-            <i class="fas fa-book"></i>
-            <span data-en="Books">الكتب</span>
-        </div>
-        <div class="footer-tab" onclick="showSection('summaries')">
-            <i class="fas fa-file-alt"></i>
-            <span data-en="Summaries">الملخصات</span>
-        </div>
-        <div class="footer-tab" onclick="showSection('exams')">
-            <i class="fas fa-edit"></i>
-            <span data-en="Practices">التدريبات</span>
-        </div>
-        <div class="footer-tab" onclick="showSection('contact')">
-            <i class="fas fa-comments"></i>
-            <span data-en="Inquiries">الاستفسارات</span>
-        </div>
-    </footer>
+    <!-- نافذة عرض الصورة المكبرة -->
+    <div class="modal" id="image-modal" onclick="closeImageModal()">
+        <img id="modal-img-src" src="" alt="الجدول">
+    </div>
 
-    <!-- سكربت الجافاسكربت -->
     <script>
-        // التنقل بين الخانات
-        function showSection(sectionId) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active-section'));
-            document.getElementById(sectionId).classList.add('active-section');
-            window.scrollTo(0, 0); // رفع الصفحة للأعلى عند التنقل
-        }
-
-        // تغيير الوضع (داكن / فاتح)
-        let isDarkMode = true;
-        function toggleTheme() {
-            document.body.classList.toggle('light-mode');
-            isDarkMode = !isDarkMode;
-            const btn = document.getElementById('theme-btn');
-            btn.innerText = isDarkMode ? (currentLang === 'ar' ? 'الوضع الفاتح' : 'Light Mode') 
-                                       : (currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode');
-        }
-
-        // تغيير اللغة
+        // --- حالة التطبيق والبيانات الافتراضية ---
         let currentLang = 'ar';
-        function toggleLang() {
-            const elements = document.querySelectorAll('[data-en]');
-            
-            if (currentLang === 'ar') {
-                currentLang = 'en';
-                document.documentElement.dir = 'ltr';
-                document.getElementById('lang-btn').innerText = 'عربي';
-                document.getElementById('theme-btn').innerText = isDarkMode ? 'Light Mode' : 'Dark Mode';
-                
-                elements.forEach(el => {
-                    if(!el.dataset.ar) el.dataset.ar = el.innerText || el.placeholder;
-                    if(el.tagName === 'INPUT' || el.tagName =
+        let currentTheme = 'light';
+        let studentLogs = JSON.parse(localStorage.getItem('studentLogs')) || [];
+        
+        let siteData = JSON.parse(localStorage.getItem('siteData')) || {
+            siteTitle: "موقع طلاب الفرقة الثانية جامعة العاصمة",
+            scheduleImg: "https://via.placeholder.com/400x250?text=%d8%a7%d9%84%d8%ac%d8%af%d9%88%d9%84+%d8%a7%d9%84%d8%af%d8%b1%d8%a7%d8%b3%d9%8a",
+            books: [
+                { title: "كتاب النحو والصرف", url: "#" },
+                { title: "كتاب الأدب العباسي", url: "#" }
+            ],
+            summaries: [
+                { title: "ملخص البلاغة - إعداد أحمد", url: "#" }
+            ],
+            exams: [
+                { title: "اختبار النحو التجريبي", url: "https://google.com" }
+            ],
+            whatsapp: Array(8).fill(null).map((_, i) => ({
+                name: `مجموعة دراسية ${i + 1}`,
+                link: "https://whatsapp.com"
+            }))
+        };
+
+        // --- الترجيع والترجمة ---
+        const translations = {
+            ar: {
+                welcome: "مرحبا، طلاب اللغة العربية",
+                fullname: "اسم الطالب ثلاثي",
+                grade: "الفرقة",
+                enter: "دخول الصفحة الرئيسية",
+                scheduleTitle: "الجدول الدراسي",
+                view: "عرض",
+                download: "تحميل",
+                box1: "الكتب الدراسية",
+                box2: "ملخصات الطلاب",
+                box3: "امتحانات للتدريب",
+                box4: "مجموعات الدراسة",
+                arrow: "fa-arrow-left"
+            },
+            en: {
+                welcome: "Welcome, Arabic Language Students",
+                fullname: "Full Student Name",
+                grade: "Grade / Academic Level",
+                enter: "Enter Main Page",
+                scheduleTitle: "Study Schedule",
+                view: "Vie
